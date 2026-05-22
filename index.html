@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-		<title>网页标题</title>	    
+		<title>To Logajanani - Happy Anniversary!</title>	    
         <link type="text/css" rel="stylesheet" href="./file/default.css">
 		<script type="text/javascript" src="./file/jquery.min.js"></script>
 		<script type="text/javascript" src="./file/jscex.min.js"></script>
@@ -12,38 +12,224 @@
 		<script type="text/javascript" src="./file/functions.js" charset="utf-8"></script>
 		<script type="text/javascript" src="./file/love.js" charset="utf-8"></script>
 	    <style type="text/css">
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap');
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.02); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.01); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        body {
+            transition: background 5s ease-in-out !important;
+        }
+
+        body.love-bg {
+            background: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 35%, #ffb3c1 70%, #ff85a1 100%) !important;
+        }
+
+        #text {
+            display: none;
+            width: 510px !important;
+            left: 25px !important;
+            top: 20px !important;
+            height: 505px !important;
+            background: rgba(255, 255, 255, 0.6) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            border-radius: 24px !important;
+            padding: 25px 30px !important;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.12) !important;
+            box-sizing: border-box !important;
+            overflow-y: auto !important; /* Beautiful scrollable letter */
+            scrollbar-width: thin;
+        }
+
+        /* Customized scrollbar inside letter box */
+        #text::-webkit-scrollbar {
+            width: 8px;
+        }
+        #text::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        #text::-webkit-scrollbar-thumb {
+            background: rgba(255, 77, 109, 0.4);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        #text::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 77, 109, 0.6);
+        }
+
+        #clock-box {
+            font-family: 'Quicksand', sans-serif;
+            animation: heartbeat 2s infinite ease-in-out;
+            transform-origin: left center;
+            left: 25px !important;
+            top: 540px !important;
+            background: rgba(255, 255, 255, 0.65) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+            border-radius: 20px !important;
+            padding: 12px 30px !important;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1) !important;
+            box-sizing: border-box !important;
+        }
+
+        #clock-box font[color="#33CC00"] {
+            color: #d90429 !important; /* Elegant crimson rose instead of green */
+        }
+
+        #code {
+            font-family: 'Caveat', cursive;
+            font-size: 20px !important;
+            line-height: 1.35 !important;
+            color: #c9184a !important; /* Premium crimson rose font color */
+            text-shadow: 0 0 5px rgba(201, 24, 74, 0.05);
+        }
+
+        .typing-cursor {
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: blink 0.8s infinite;
+            display: inline-block;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        /* Sparkle burst particle */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9999;
+            animation: sparkle-fly 0.8s ease-out forwards;
+        }
+        @keyframes sparkle-fly {
+            0% { opacity: 1; transform: scale(1) translate(0, 0); }
+            100% { opacity: 0; transform: scale(0.2) translate(var(--tx), var(--ty)); }
+        }
+
+        /* Floating love message */
+        .love-message {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            font-weight: 600;
+            color: #e91e63;
+            white-space: nowrap;
+            text-shadow: 0 0 8px rgba(233, 30, 99, 0.3), 0 2px 4px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 182, 193, 0.6);
+            box-shadow: 0 4px 15px rgba(255, 105, 135, 0.25);
+            animation: float-up 2.5s ease-out forwards;
+        }
+        @keyframes float-up {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            15% { opacity: 1; transform: translateY(-10px) scale(1.05); }
+            30% { transform: translateY(-20px) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(0.8); }
+        }
+
+        /* Touch hint text */
+        .touch-hint {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #d90429;
+            z-index: 9998;
+            opacity: 0;
+            animation: hint-fade 1s ease-in 8s forwards;
+            pointer-events: none;
+            text-shadow: 0 0 6px rgba(217, 4, 41, 0.15);
+        }
+        @keyframes hint-fade {
+            0% { opacity: 0; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Start Quiz Button styling */
+        .quiz-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+            color: #fff !important;
+            padding: 10px 24px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.25);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .quiz-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            background: linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%);
+        }
+        .quiz-btn:active {
+            transform: translateY(0);
+        }
         </style>
 </head>
     <body>
         <div id="main">
-            <div id="error">本页面采用HTML5编辑，目前您的浏览器无法显示，请换成谷歌(<a href="http://www.google.cn/chrome/intl/zh-CN/landing_chrome.html?hl=zh-CN&brand=CHMI">Chrome</a>)或者火狐(<a href="http://firefox.com.cn/download/">Firefox</a>)浏览器，或者其他游览器的最新版本。</div>
+            <div id="error">This page is created using HTML5. Your current browser cannot display it. Please switch to Google Chrome, Firefox, or the latest version of another browser.</div>
             <!-- <audio autoplay="autoplay" height="100" width="100"> -->
                     <!-- <source src="renxi.mp3" type="audio/mp3" /> -->
                     <!-- <embed height="100" width="100" src="renxi.mp3" /> -->
             <!-- </audio> -->
             <div id="wrap">
                 <div id="text">
-                    <div id="code"> <font color="#FF0000"> <span class="say">称呼</span><br>
-                      <span class="say">第一行</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>             
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">无情的占位符</span><br>
-                      <span class="say">最后一行</span><br>
-                      <span class="say"><span class="space"></span>--落款</span> </font>
+                    <div id="code"> <font color="#FF0000"> <span class="say">My love Paapa 💌,</span><br>
+                      <span class="say">I have been so worried back then when you were not with me💕,</span><br>
+                      <span class="say">I missed you each and every second back then.</span><br>
+                      <span class="say">I cried worrying I wont get you😭. Now you are all mine🫂.</span><br>
+                      <span class="say">Our Journey is unique, we have gone through all the roughest routes.</span><br>
+                      <span class="say">Yet we stayed strong and continued this bond,</span><br>
+                      <span class="say">I love you always my love❤️,</span><br>
+                      <span class="say">I cried every night missing you these days when you were in your native.</span><br>
+                      <span class="say">We shud make people inspire on our love.</span><br>
+                      <span class="say">Love you loads my dear loveeeee paaaapaaa.</span><br>
+                      <span class="say">Always in the obsession of squeezing your cheekss.</span><br>
+                      <span class="say"></span><br>
+                      <span class="say">Love you always my little vettikili 🦗</span><br>
+                      <span class="say">Happy 1st yr and 2nd month anniversary my little lovely doll ❤️</span><br>
+                      <span class="say"><span class="space"></span>- your chinna paiyan purushan 😘</span> </font>
                           <br />
                           <br />
                       </p>
                     </div>
+                    <!-- Enter Love Quiz button -->
+                    <div id="quiz-btn-container" style="display: none; text-align: center; margin-top: 15px; margin-bottom: 5px;">
+                        <a href="quiz.html" class="quiz-btn">✨ Play Our Love Quiz ✨</a>
+                    </div>
                   </div>
                 <div id="clock-box">
-                    <span class="STYLE1"></span><font color="#33CC00">亲爱的，我喜欢你</font>
-<span class="STYLE1">已经是……</span>
+                    <span class="STYLE1"></span><font color="#33CC00">my love since.....</font>
+<span class="STYLE1"></span>
                   <div id="clock"></div>
               </div>
                 <canvas id="canvas" width="1100" height="680"></canvas>
@@ -56,6 +242,34 @@
 
     <script>
     (function(){
+        // Redefine typewriter inline to avoid browser caching of functions.js!
+        $.fn.typewriter = function(callback) {
+            this.each(function() {
+                var $ele = $(this), str = $ele.html(), progress = 0;
+                $ele.html('');
+                var timer = setInterval(function() {
+                    var current = str.substr(progress, 1);
+                    if (current == '<') {
+                        progress = str.indexOf('>', progress) + 1;
+                    } else {
+                        progress++;
+                    }
+                    $ele.html(str.substring(0, progress) + (progress & 1 ? '<span class="typing-cursor">❤️</span>' : ''));
+                    var parent = $ele.parent()[0];
+                    if (parent) {
+                        parent.scrollTop = parent.scrollHeight;
+                    }
+                    if (progress >= str.length) {
+                        clearInterval(timer);
+                        if (typeof callback === 'function') {
+                            setTimeout(callback, 200);
+                        }
+                    }
+                }, 75);
+            });
+            return this;
+        };
+
         var canvas = $('#canvas');
 		
         if (!canvas[0].getContext) {
@@ -116,6 +330,7 @@
                 canvas.unbind("click");
                 canvas.unbind("mousemove");
                 canvas.removeClass('hand');
+                $('body').addClass('love-bg');
             }
         }).mousemove(function(e){
             var offset = canvas.offset(), x, y;
@@ -163,8 +378,12 @@
             foot.draw();
             tree.snapshot("p2", 500, 0, 610, 680);
 
-            // 会有闪烁不得意这样做, (＞﹏＜)
-            canvas.parent().css("background", "url(" + tree.toDataURL('image/png') + ")");
+            // Store tree image globally for click detection on static blooms
+            window._treeBackgroundURL = tree.toDataURL('image/png');
+            if (window._loadTreeBackground) {
+                window._loadTreeBackground(window._treeBackgroundURL);
+            }
+            canvas.parent().css("background", "url(" + window._treeBackgroundURL + ")");
             canvas.css("background", "#ffe");
             $await(Jscex.Async.sleep(300));
             canvas.css("background", "none");
@@ -182,14 +401,18 @@
 
         var textAnimate = eval(Jscex.compile("async", function () {
 		    var together = new Date();
-		    together.setFullYear(2019, 11, 2); 			//时间年月日
-		    together.setHours(20);						//小时	
-		    together.setMinutes(0);					//分钟
-		    together.setSeconds(0);					//秒前一位
-		    together.setMilliseconds(2);				//秒第二位
+		    together.setFullYear(2024, 4, 22); 			// Love Start Date: May 22, 2024 (2 Years ago, representing 1 Year 2 Months + 10 Months of love)
+		    together.setHours(0);						// Hours
+		    together.setMinutes(0);					// Minutes
+		    together.setSeconds(0);					// Seconds
+		    together.setMilliseconds(0);				// Milliseconds
 
-		    $("#code").show().typewriter();
-            $("#clock-box").fadeIn(500);
+            $("#text").fadeIn(1000);
+		    $("#code").show().typewriter(function() {
+                // Show the quiz button beautifully once typing is done!
+                $("#quiz-btn-container").fadeIn(1000);
+            });
+            $("#clock-box").fadeIn(1000);
             while (true) {
                 timeElapse(together);
                 $await(Jscex.Async.sleep(1000));
@@ -209,4 +432,219 @@
 
         runAsync().start();
     })();
-    </script></body></html>
+    </script>
+    <script>
+    (function() {
+        var heartCanvas = document.createElement('canvas');
+        heartCanvas.id = 'heart-petals';
+        heartCanvas.style.position = 'fixed';
+        heartCanvas.style.top = '0';
+        heartCanvas.style.left = '0';
+        heartCanvas.style.width = '100vw';
+        heartCanvas.style.height = '100vh';
+        heartCanvas.style.zIndex = '-1';
+        heartCanvas.style.pointerEvents = 'none';
+        document.body.appendChild(heartCanvas);
+
+        var ctx = heartCanvas.getContext('2d');
+        var hearts = [];
+        var w = heartCanvas.width = window.innerWidth;
+        var h = heartCanvas.height = window.innerHeight;
+
+        window.addEventListener('resize', function() {
+            w = heartCanvas.width = window.innerWidth;
+            h = heartCanvas.height = window.innerHeight;
+        });
+
+        function Heart(x, y, size, speedX, speedY, opacity, rotation, rotateSpeed) {
+            this.x = x;
+            this.y = y;
+            this.size = size;
+            this.speedX = speedX;
+            this.speedY = speedY;
+            this.opacity = opacity;
+            this.rotation = rotation;
+            this.rotateSpeed = rotateSpeed;
+            
+            // Soft rosy pink and red color palette
+            var r = Math.floor(Math.random() * 30) + 225; // 225-255
+            var g = Math.floor(Math.random() * 80) + 100; // 100-180
+            var b = Math.floor(Math.random() * 80) + 120; // 120-200
+            this.color = 'rgba(' + r + ',' + g + ',' + b + ',';
+        }
+
+        Heart.prototype.draw = function() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            ctx.rotate(this.rotation);
+            ctx.globalAlpha = this.opacity;
+            ctx.fillStyle = this.color + this.opacity + ')';
+            
+            ctx.beginPath();
+            var d = this.size;
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-d / 2, -d / 2, -d, d / 3, 0, d);
+            ctx.bezierCurveTo(d, d / 3, d / 2, -d / 2, 0, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        };
+
+        Heart.prototype.update = function() {
+            this.x += this.speedX + Math.sin(this.y / 40) * 0.4;
+            this.y += this.speedY;
+            this.rotation += this.rotateSpeed;
+
+            if (this.y > h + 20 || this.x < -20 || this.x > w + 20) {
+                this.y = -20;
+                this.x = Math.random() * w;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 1.5 + 0.8;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.4 + 0.3;
+            }
+        };
+
+        for (var i = 0; i < 40; i++) {
+            hearts.push(new Heart(
+                Math.random() * w,
+                Math.random() * h,
+                Math.random() * 8 + 6,
+                Math.random() * 1 - 0.5,
+                Math.random() * 1.5 + 0.8,
+                Math.random() * 0.4 + 0.3,
+                Math.random() * Math.PI,
+                (Math.random() - 0.5) * 0.02
+            ));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, w, h);
+            for (var i = 0; i < hearts.length; i++) {
+                hearts[i].update();
+                hearts[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    })();
+    </script>
+    <div class="touch-hint">💗 Touch the flying hearts! 💗</div>
+    <script>
+    (function() {
+        var loveMessages = [
+            "love you always paapa 💕",
+            "chellam laa 🥰",
+            "kochukaadheh dii 💘",
+            "cute ah iruka 😍",
+            "bomma maadhiri iruka 🌸",
+            "I love ur cheeks 😘",
+            "I wanna lick your face 👅",
+            "you look tasty 🍓"
+        ];
+
+        var mainCanvas = document.getElementById('canvas');
+        var treeReady = false;
+        var bgCanvas = document.createElement('canvas');
+        var bgCtx = bgCanvas.getContext('2d');
+        var bgLoaded = false;
+
+        // Expose a global callback to instantly load the static background canvas when snapshot is ready
+        window._loadTreeBackground = function(url) {
+            var img = new Image();
+            img.onload = function() {
+                bgCanvas.width = img.width;
+                bgCanvas.height = img.height;
+                bgCtx.drawImage(img, 0, 0);
+                bgLoaded = true;
+                treeReady = true; // Tree is ready as soon as the background is loaded!
+            };
+            img.src = url;
+        };
+
+        // Fallback in case it's already set
+        if (window._treeBackgroundURL) {
+            window._loadTreeBackground(window._treeBackgroundURL);
+        }
+
+        function isBloomPixel(pixel) {
+            var r = pixel[0], g = pixel[1], b = pixel[2], a = pixel[3];
+            // Bloom = colorful pixel (not dark branch, not transparent)
+            return a > 100 && (r > 100 || g > 100) && !(r < 60 && g < 60 && b < 60);
+        }
+
+        function createSparkles(x, y) {
+            var colors = ['#ff69b4', '#ff1493', '#ffb6c1', '#ff85a2', '#ffc0cb', '#e91e63', '#f06292', '#ff4081'];
+            for (var i = 0; i < 12; i++) {
+                var spark = document.createElement('div');
+                spark.className = 'sparkle';
+                var angle = (Math.PI * 2 / 12) * i + (Math.random() - 0.5);
+                var dist = 30 + Math.random() * 50;
+                var tx = Math.cos(angle) * dist;
+                var ty = Math.sin(angle) * dist;
+                spark.style.cssText = 'left:' + (x - 4) + 'px;top:' + (y - 4) + 'px;' +
+                    'width:' + (4 + Math.random() * 6) + 'px;' +
+                    'height:' + (4 + Math.random() * 6) + 'px;' +
+                    'background:' + colors[Math.floor(Math.random() * colors.length)] + ';' +
+                    '--tx:' + tx + 'px;--ty:' + ty + 'px;' +
+                    'box-shadow: 0 0 6px ' + colors[Math.floor(Math.random() * colors.length)] + ';';
+                document.body.appendChild(spark);
+                setTimeout(function(el) { el.remove(); }, 900, spark);
+            }
+        }
+
+        function showLoveMessage(x, y) {
+            var msg = document.createElement('div');
+            msg.className = 'love-message';
+            msg.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            msg.style.left = Math.max(10, Math.min(x - 60, window.innerWidth - 250)) + 'px';
+            msg.style.top = (y - 30) + 'px';
+            document.body.appendChild(msg);
+            setTimeout(function() { msg.remove(); }, 2600);
+        }
+
+        // Listen for clicks anywhere on the page, check both canvases
+        document.addEventListener('click', function(e) {
+            if (!treeReady) return;
+
+            // Get the canvas position on screen precisely
+            var rect = mainCanvas.getBoundingClientRect();
+            var canvasX = e.clientX - rect.left;
+            var canvasY = e.clientY - rect.top;
+
+            // Ignore clicks outside the canvas area
+            if (canvasX < 0 || canvasY < 0 || canvasX > rect.width || canvasY > rect.height) return;
+
+            // Scale to actual canvas pixel coordinates (in case CSS size differs)
+            var scaleX = mainCanvas.width / rect.width;
+            var scaleY = mainCanvas.height / rect.height;
+            var pixelX = Math.floor(canvasX * scaleX);
+            var pixelY = Math.floor(canvasY * scaleY);
+
+            var hit = false;
+
+            // Check 1: Flying hearts on the live canvas
+            try {
+                var ctx = mainCanvas.getContext('2d');
+                var pixel = ctx.getImageData(pixelX, pixelY, 1, 1).data;
+                if (isBloomPixel(pixel)) hit = true;
+            } catch(ex) {}
+
+            // Check 2: Static tree blooms from the background image
+            if (!hit && bgLoaded) {
+                try {
+                    var bgPixel = bgCtx.getImageData(pixelX, pixelY, 1, 1).data;
+                    if (isBloomPixel(bgPixel)) hit = true;
+                } catch(ex) {}
+            }
+
+            if (hit) {
+                createSparkles(e.clientX, e.clientY);
+                showLoveMessage(e.clientX, e.clientY);
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

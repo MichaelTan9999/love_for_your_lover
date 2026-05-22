@@ -1,4 +1,4 @@
-﻿(function(window){
+(function(window){
 
     function random(min, max) {
         return min + Math.floor(Math.random() * (max - min + 1));
@@ -421,7 +421,9 @@
                     figure = this.seed.heart.figure;
                 var r = 240, x, y;
                 for (var i = 0; i < random(1,2); i++) {
-                    blooms.push(this.createBloom(width / 2 + width, height, r, figure, null, 1, null, 1, new Point(random(-100,600), 720), random(200,300)));
+                    var b = this.createBloom(width / 2 + width, height, r, figure, null, 1, null, 2.5, new Point(random(-100,600), 720), random(500,700));
+                    b.isFlying = true;
+                    blooms.push(b);
                 }
             }
         }
@@ -518,8 +520,22 @@
                 s.tree.removeBloom(s);
             } else {
                 s.draw();
+                // Draw 'touch meee' text on flying hearts
+                if (s.isFlying) {
+                    var ctx = s.tree.ctx;
+                    ctx.save();
+                    ctx.translate(s.point.x, s.point.y);
+                    ctx.globalAlpha = Math.min(s.alpha, 0.85);
+                    ctx.font = "bold 14px 'Quicksand', sans-serif";
+                    ctx.fillStyle = '#d90429';
+                    ctx.textAlign = 'center';
+                    ctx.shadowColor = 'rgba(255,255,255,0.9)';
+                    ctx.shadowBlur = 4;
+                    ctx.fillText('touch meee \u2764', 0, 5);
+                    ctx.restore();
+                }
                 s.point = s.place.sub(s.point).div(s.speed).add(s.point);
-                s.angle += 0.05;
+                s.angle += 0.03;
                 s.speed -= 1;
             }
         }

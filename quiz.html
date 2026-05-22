@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Quiz - Paapa & Chinna Paiyan</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --primary-hover: #ff758f;
+            --primary-light: #fff0f3;
+            --secondary: #c9184a;
+            --text-dark: #590d22;
+            --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #ffd6e0 35%, #ffb3c1 70%, #ff85a1 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        /* Ambient floating background hearts */
+        .bg-heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 77, 109, 0.15);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBackground 8s linear infinite;
+        }
+
+        @keyframes floatBackground {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Quiz Card container */
+        .quiz-container {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.15);
+            z-index: 10;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .quiz-header {
+            margin-bottom: 25px;
+        }
+
+        .quiz-title {
+            font-family: 'Caveat', cursive;
+            font-size: 42px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            margin: 20px 0 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .question-counter {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Question style */
+        .question-box {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 20px 0 30px;
+            min-height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Options layout */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 182, 193, 0.8);
+            border-radius: 16px;
+            padding: 16px 24px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15);
+        }
+
+        .option-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Answer states */
+        .option-btn.correct {
+            background: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+            color: #2e7d32 !important;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.25) !important;
+        }
+
+        .option-btn.wrong {
+            background: #ffebee !important;
+            border-color: #f44336 !important;
+            color: #c62828 !important;
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.25) !important;
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .option-btn.correct.disabled, .option-btn.wrong.disabled {
+            opacity: 1;
+        }
+
+        /* Icon overlays */
+        .option-icon {
+            font-size: 20px;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.2s ease;
+        }
+
+        .option-btn.correct .option-icon, .option-btn.wrong .option-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Control / Result screen elements */
+        .result-screen {
+            display: none;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.3);
+            border: 4px solid white;
+        }
+
+        .score-number {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .score-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .feedback-msg {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        /* Premium Buttons */
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            color: white;
+            padding: 14px 35px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        .action-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Quiz transitions */
+        .fade-in {
+            animation: fadeInEffect 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInEffect {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Interactive Sparkles for Quiz correctness */
+        .quiz-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 20px;
+            animation: quizSparkleMove 0.8s ease-out forwards;
+        }
+
+        @keyframes quizSparkleMove {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Hearts -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'bg-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.animationDuration = Math.random() * 5 + 6 + 's';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <!-- Interactive Card -->
+    <div class="quiz-container fade-in">
+        <!-- Header -->
+        <div class="quiz-header">
+            <h1 class="quiz-title">How Well Do You Know Us? 💘</h1>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span class="question-counter" id="question-counter">Question 1 of 5</span>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="quiz-screen">
+            <div class="question-box" id="question-text">
+                Loading question...
+            </div>
+            <div class="options-grid" id="options-container">
+                <!-- Buttons dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="result-screen" class="result-screen">
+            <div class="score-circle">
+                <span class="score-number" id="score-text">0/0</span>
+                <span class="score-label">Score</span>
+            </div>
+            <div class="feedback-msg" id="feedback-msg">
+                We're a match made in heaven! 💕
+            </div>
+            <button class="action-btn" onclick="restartQuiz()">
+                <span>Try Again 🔁</span>
+            </button>
+            <br>
+            <a href="index.html" class="action-btn" style="background: rgba(255,255,255,0.8); color: var(--text-dark); border: 1px solid rgba(255,182,193,0.8); box-shadow: none;">
+                <span>Back to Love Tree 🌳</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Quiz Data & Logic -->
+    <script>
+        // Quiz Questions Data Template (Easy for the user to customize)
+        const quizData = [
+            {
+                question: "Where did we have our first kiss? 💋",
+                options: [
+                    "Mt station",
+                    "Chrompet station",
+                    "Pazhavanthangal station",
+                    "Meenambakkam station"
+                ],
+                correctIndex: 2,
+                commentary: "Yes! Pazhavanthangal station was where we shared that unforgettable first kiss! 🥰"
+            },
+            {
+                question: "What chocolate did I gift you, when I came to meet before going to my internship? 🍫",
+                options: [
+                    "Kitkat",
+                    "Silk oreo",
+                    "Silk",
+                    "5 star"
+                ],
+                correctIndex: 2,
+                commentary: "Sweet Silk chocolate to match your sweetness! 🍫❤️"
+            },
+            {
+                question: "What does ur chinna paiyan aal likes? (Naughty question! 😉)",
+                options: [
+                    "hydrating him",
+                    "hydrating + playing with ur 😼 with tongue",
+                    "play with ur 😼 while u hold ur golden nector",
+                    "all of the above"
+                ],
+                correctIndex: 3,
+                commentary: "Hehehe, you know him so well! All of the above! 😼💋👅"
+            },
+            {
+                question: "What does he like? 🍽️",
+                options: [
+                    "Kaalan",
+                    "Juice",
+                    "Pani Puri",
+                    "Biriyani"
+                ],
+                correctIndex: 3,
+                commentary: "Biriyani is life! 🍛❤️"
+            },
+            {
+                question: "When did ur small boy cried last? 😭",
+                options: [
+                    "a week ago",
+                    "a month ago",
+                    "a night ago",
+                    "3 months ago"
+                ],
+                correctIndex: 2,
+                commentary: "Missing you made him cry just a night ago! 😭🫂❤️"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        const progressBar = document.getElementById('progress-bar');
+        const questionCounterText = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const scoreText = document.getElementById('score-text');
+        const feedbackMsg = document.getElementById('feedback-msg');
+
+        function loadQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Progress Update
+            const percent = ((currentQuestionIndex) / quizData.length) * 100;
+            progressBar.style.width = percent + '%';
+            questionCounterText.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+
+            // Load Content
+            questionText.textContent = currentQuestion.question;
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `
+                    <span>${option}</span>
+                    <span class="option-icon">❤️</span>
+                `;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedBtn) {
+            const currentQuestion = quizData[currentQuestionIndex];
+            const allButtons = optionsContainer.querySelectorAll('.option-btn');
+
+            // Disable all buttons immediately
+            allButtons.forEach(btn => btn.classList.add('disabled'));
+
+            if (selectedIndex === currentQuestion.correctIndex) {
+                // Correct Answer
+                selectedBtn.classList.add('correct');
+                selectedBtn.querySelector('.option-icon').innerHTML = '💖';
+                score++;
+                triggerSparkles(selectedBtn, true);
+            } else {
+                // Wrong Answer
+                selectedBtn.classList.add('wrong');
+                selectedBtn.querySelector('.option-icon').innerHTML = '❌';
+                allButtons[currentQuestion.correctIndex].classList.add('correct');
+                allButtons[currentQuestion.correctIndex].querySelector('.option-icon').innerHTML = '💖';
+                triggerSparkles(selectedBtn, false);
+            }
+
+            // Small delay to read question commentary, then move to next or show result
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2500);
+        }
+
+        function triggerSparkles(element, isCorrect) {
+            const rect = element.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const particles = isCorrect ? ['❤️', '💖', '✨', '🌸', '💐'] : ['💔', '😢', '💭'];
+            
+            for (let i = 0; i < 15; i++) {
+                const sp = document.createElement('div');
+                sp.className = 'quiz-sparkle';
+                sp.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                sp.style.left = x + 'px';
+                sp.style.top = y + 'px';
+                
+                // Random directions
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 50 + Math.random() * 120;
+                const dx = Math.cos(angle) * distance;
+                const dy = Math.sin(angle) * distance;
+                
+                sp.style.setProperty('--dx', dx + 'px');
+                sp.style.setProperty('--dy', dy + 'px');
+                sp.style.animationDelay = (Math.random() * 0.1) + 's';
+                
+                document.body.appendChild(sp);
+                setTimeout(() => sp.remove(), 800);
+            }
+        }
+
+        function showResults() {
+            progressBar.style.width = '100%';
+            quizScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            scoreText.textContent = `${score}/${quizData.length}`;
+
+            // Custom score scoring feedback responses
+            if (score < 2) {
+                feedbackMsg.innerHTML = "need to know more, come into my arms 🫂❤️😘";
+            } else if (score < 4) {
+                feedbackMsg.innerHTML = "My girl u were majorly correct, come to me we will make it 5 💖🥰💋";
+            } else {
+                feedbackMsg.innerHTML = "My love, love you 💋❤️🫂✨";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizScreen.style.display = 'block';
+            resultScreen.style.display = 'none';
+            loadQuestion();
+        }
+
+        // Initialize quiz
+        loadQuestion();
+    </script>
+</body>
+</html>

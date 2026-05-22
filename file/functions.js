@@ -16,7 +16,7 @@ $(window).resize(function() {
 });
 
 (function($) {
-	$.fn.typewriter = function() {
+	$.fn.typewriter = function(callback) {
 		this.each(function() {
 			var $ele = $(this), str = $ele.html(), progress = 0;
 			$ele.html('');
@@ -27,9 +27,17 @@ $(window).resize(function() {
 				} else {
 					progress++;
 				}
-				$ele.html(str.substring(0, progress) + (progress & 1 ? '_' : ''));
+				$ele.html(str.substring(0, progress) + (progress & 1 ? '<span class="typing-cursor">❤️</span>' : ''));
+				var parent = $ele.parent()[0];
+				if (parent) {
+					parent.scrollTop = parent.scrollHeight;
+				}
 				if (progress >= str.length) {
 					clearInterval(timer);
+					if (typeof callback === 'function') {
+						// Add a tiny delay before callback for smooth transition
+						setTimeout(callback, 200);
+					}
 				}
 			}, 75);
 		});
@@ -55,6 +63,6 @@ function timeElapse(date){
 	if (seconds < 10) {
 		seconds = "0" + seconds;
 	}
-	var result = "第 <span class=\"digit\">" + days + "</span> 天 <span class=\"digit\">" + hours + "</span> 小时 <span class=\"digit\">" + minutes + "</span> 分钟 <span class=\"digit\">" + seconds + "</span> 秒"; 
+	var result = "<span class=\"digit\">" + days + "</span> days <span class=\"digit\">" + hours + "</span> hours <span class=\"digit\">" + minutes + "</span> minutes <span class=\"digit\">" + seconds + "</span> seconds"; 
 	$("#clock").html(result);
 }
